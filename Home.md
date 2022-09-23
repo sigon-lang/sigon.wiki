@@ -7,10 +7,15 @@ Sigon is a framework for developing agents as Multi-Context Systems (MCS). Its m
 
 In Sigon, the agent's contexts (mental capabilities and resources) and bridge-rules are described in a file with **.on** extension. This file is the entry point that will be used to develop the agent.
 
-#### Syntax of a .on file
+#### Communication Context
+
+In Sigon, a communication context is responsible for creating an interface between the agent and its environment. Since one of Sigon's goals is to provide flexible ways of processing different data types, the communication context should process these data and create new perceptions to be used during the agent's reasoning cycle. To integrate different data types, one must define custom sensors, how the data is processed, and how it is integrated with the communication context. A custom sensor implementation must define the following operation to map an observation to a perception:
+* How the perceived data are processed and transformed into a perception;
+* How the perception will be added into the Communication Context;
+* How the Communication Context can verify whether a perception exists.
 
 
-The agent's contexts are defined in a file with .on extension. A Sigon's agent must have at least one context, the Communication Context (CC). The Communication Context is the interface between the agent and the real-world. A Communication Context must have at least one sensor and one actuator. A sensor $S_i$ is an ordered pair as follows:
+The agent's contexts are defined in a file with .on extension. A Sigon's agent must have at least one context, the Communication Context (CC). A Communication Context must have at least one sensor and one actuator. A sensor $S_i$ is an ordered pair as follows:
 
 $S_i = (\omega, \chi)$
 
@@ -36,12 +41,6 @@ In Python, the sensor's and actuator's implementations must be define in modules
 ### Example
 
 
-### How to build custom sensors
-
-In Sigon, a communication context is responsible for creating an interface between the agent and its environment. Since one of Sigon's goals is to provide flexible ways of processing different data types, the communication context should process these data and create new perceptions to be used during the agent's reasoning cycle. To integrate different data types, one must define custom sensors, how the data is processed, and how it is integrated with the communication context. A custom sensor implementation must define the following operation to map an observation to a perception:
-* How the perceived data are processed and transformed into a perception;
-* How the perception will be added into the Communication Context;
-* How the Communication Context can verify whether a perception exists.
 
 
 ### How to build custom contexts and bridge-rules
