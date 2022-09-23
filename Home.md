@@ -9,6 +9,30 @@ In Sigon, the agent's contexts (mental capabilities and resources) and bridge-ru
 
 #### Syntax of a .on file
 
+
+The agent's contexts are defined in a file with .on extension. A Sigon's agent must have at least one context, the Communication Context (CC). The Communication Context is the interface between the agent and the real-world. A Communication Context must have at least one sensor and one actuator. A sensor $S_i$ is an ordered pair as follows:
+
+$S_i = (\omega, \chi)$
+
+where $\omega$ is the sensor identifier and $\chi$ is a function that maps an observation for a perception. An actuator $A_j$ is an ordered pair as follows:
+
+$A_j = (\rho, \alpha)$
+
+where $\rho$ is the actuator identifier and $\alpha$ is the action to be performed. In summary, the first parameter is the sensor or actuator name, and the second one is the implementation that must defined by the developer. 
+
+
+Following is a snippet of how a Communication Context with a sensor named imageSensor and an actuator names textActuator can be defined:
+
+```
+communication:
+
+    sensor("garbageSensor", "sensor.GarbageSensor").
+    actuator("next", "actuator.NextSlot").
+    actuator("burn", "actuator.BurnGarbage").
+```
+
+
+
 #### Creating an agent
 
 
