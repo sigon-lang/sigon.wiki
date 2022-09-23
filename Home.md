@@ -18,19 +18,16 @@ where $\omega$ is the sensor identifier and $\chi$ is a function that maps an ob
 
 $A_j = (\rho, \alpha)$
 
-where $\rho$ is the actuator identifier and $\alpha$ is the action to be performed. In summary, the first parameter is the sensor or actuator name, and the second one is the implementation that must defined by the developer. 
-
-
-Following is a snippet of how a Communication Context with a sensor named imageSensor and an actuator names textActuator can be defined:
+where $\rho$ is the actuator identifier and $\alpha$ is the action to be performed. In summary, the first parameter is the sensor or actuator name, and the second one is the implementation that must defined by the developer. Following is a snippet of how a Communication Context with one sensor and one actuator can be defined:
 
 ```
 communication:
 
-    sensor("garbageSensor", "sensor.GarbageSensor").
-    actuator("next", "actuator.NextSlot").
-    actuator("burn", "actuator.BurnGarbage").
-```
+    sensor("imageSensor", "sensors.ImageSensor").
+    actuator("sendData", "actuators.SendData").
 
+```
+In Python, the sensor's and actuator's implementations must be define in modules. For instance, the imageSensor  must be implemented inside of a module called sensors and its design must be defined in the ImageSensor class.
 
 
 #### Creating an agent
